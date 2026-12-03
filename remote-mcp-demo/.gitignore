@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-types/
+build/
+
+# Seeded by `npm run seed`: a stand-in for storybook builds deployed by CI.
+mcp/local-static/*
+!mcp/local-static/README.md
+
+.DS_Store
+*.tsbuildinfo

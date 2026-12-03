@@ -1,0 +1,26 @@
+{
+  "name": "remote-mcp-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic, self-contained example of a remote Storybook MCP server: one HTTP endpoint per deployed storybook ref",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "seed": "node --experimental-strip-types ./scripts/seed.ts",
+    "dev": "node --env-file=./mcp/dev.env --experimental-strip-types ./mcp/index.ts",
+    "demo": "npm run seed && npm run dev",
+    "start": "node --env-file=./mcp/prod.env --experimental-strip-types ./mcp/index.ts",
+    "build": "vite build --config vite.mcp.config.ts",
+    "ts-check": "tsc --noEmit -p tsconfig.mcp.json"
+  },
+  "dependencies": {
+    "@storybook/mcp": "0.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.12.0",
+    "typescript": "5.5.3",
+    "vite": "8.0.14"
+  }
+}
